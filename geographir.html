@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice Statistiques : Énoncé et Correction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        /* Styles pour l'Énoncé */
+        .enonce-box {
+            background-color: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .enonce-title {
+            color: #0d47a1;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-bottom: 2px solid #2196f3;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Styles pour la Correction */
+        h1.correction-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        h2 {
+            color: #27ae60;
+            border-left: 5px solid #27ae60;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 25px;
+            font-weight: 600;
+        }
+
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+            overflow-x: auto;
+            display: block; /* Pour le scroll sur petit écran */
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        /* Tableaux de données brutes (Énoncé) */
+        .raw-data td {
+            min-width: 30px;
+        }
+        
+        /* Formules et résultats */
+        .formula-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid #7f8c8d;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #c0392b;
+        }
+
+        /* Espace graphique */
+        .chart-area {
+            border: 2px dashed #ccc;
+            background-color: #fafafa;
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+            color: #888;
+            border-radius: 8px;
+        }
+        
+        @media print {
+            body { background-color: #fff; }
+            .container { box-shadow: none; width: 100%; padding: 10px; }
+            .enonce-box { border: 1px solid #000; background-color: #fff; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="enonce-box">
+        <h2 class="enonce-title">Exercice : Statistiques</h2>
+        <p><strong>Exercice 1.</strong> On dispose des résultats d'une enquête concernant l'âge et les loisirs d'une population de 20 personnes :</p>
+
+        <table class="raw-data">
+            <tr>
+                <th>Age</th>
+                <td>12</td><td>14</td><td>40</td><td>35</td><td>26</td><td>30</td><td>30</td><td>50</td><td>75</td><td>50</td>
+                <td>30</td><td>45</td><td>25</td><td>55</td><td>28</td><td>25</td><td>50</td><td>40</td><td>25</td><td>35</td>
+            </tr>
+            <tr>
+                <th>Loisir</th>
+                <td>S</td><td>S</td><td>C</td><td>C</td><td>S</td><td>T</td><td>T</td><td>L</td><td>L</td><td>L</td>
+                <td>T</td><td>C</td><td>C</td><td>C</td><td>S</td><td>L</td><td>L</td><td>C</td><td>T</td><td>T</td>
+            </tr>
+        </table>
+
+        <p><strong>Codification :</strong> S : Sport, C : Cinéma, T : Théâtre, L : Lecture</p>
+
+        <ol>
+            <li>Faire l'étude du caractère "âge" : dresser le tableau statistique (effectifs, effectifs cumulés), calculer les valeurs de tendance centrale et ceux de la dispersion et tracez le diagramme en bâtons.</li>
+            <li>Faire l'étude du caractère "Loisir" : dresser le tableau statistique, déterminer le mode et tracez le diagramme en bâtons et le diagramme à secteurs.</li>
+        </ol>
+    </div>
+
+    <hr style="border: 0; border-top: 2px solid #eee; margin: 40px 0;">
+
+    <h1 class="correction-title">Correction Détaillée</h1>
+
+    <h2>1. Étude du caractère "Âge"</h2>
+    <p>Le caractère est <strong>quantitatif discret</strong>. Population totale : <strong>N = 20</strong>.</p>
+
+    <h3>A. Tableau Statistique (Trié par ordre croissant)</h3>
+    <table style="display: table;">
+        <thead>
+            <tr>
+                <th>Âge (x<sub>i</sub>)</th>
+                <th>Effectif (n<sub>i</sub>)</th>
+                <th>ECC (N<sub>i</sub>)</th>
+                <th>Calcul (n<sub>i</sub>.x<sub>i</sub>)</th>
+                <th>Calcul (n<sub>i</sub>.x<sub>i</sub>²)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>12</td><td>1</td><td>1</td><td>12</td><td>144</td></tr>
+            <tr><td>14</td><td>1</td><td>2</td><td>14</td><td>196</td></tr>
+            <tr><td>25</td><td>3</td><td>5</td><td>75</td><td>1875</td></tr>
+            <tr><td>26</td><td>1</td><td>6</td><td>26</td><td>676</td></tr>
+            <tr><td>28</td><td>1</td><td>7</td><td>28</td><td>784</td></tr>
+            <tr><td>30</td><td>3</td><td>10</td><td>90</td><td>2700</td></tr>
+            <tr><td>35</td><td>2</td><td>12</td><td>70</td><td>2450</td></tr>
+            <tr><td>40</td><td>2</td><td>14</td><td>80</td><td>3200</td></tr>
+            <tr><td>45</td><td>1</td><td>15</td><td>45</td><td>2025</td></tr>
+            <tr><td>50</td><td>3</td><td>18</td><td>150</td><td>7500</td></tr>
+            <tr><td>55</td><td>1</td><td>19</td><td>55</td><td>3025</td></tr>
+            <tr><td>75</td><td>1</td><td>20</td><td>75</td><td>5625</td></tr>
+            <tr style="background-color: #e8f8f5; font-weight: bold;">
+                <td>Total</td>
+                <td>20</td>
+                <td>-</td>
+                <td>720</td>
+                <td>30200</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Valeurs de Tendance Centrale</h3>
+    
+    <p><strong>1. La Moyenne (x̄)</strong></p>
+    <div class="formula-box">Moyenne = Total(n<sub>i</sub>.x<sub>i</sub>) / N = 720 / 20 = <strong>36 ans</strong></div>
+
+    <p><strong>2. La Médiane (Me)</strong></p>
+    <p>N=20 (pair). La médiane est entre la 10<sup>ème</sup> et la 11<sup>ème</sup> valeur.</p>
+    <ul>
+        <li>10<sup>ème</sup> valeur (voir colonne ECC) : 30</li>
+        <li>11<sup>ème</sup> valeur : 35</li>
+    </ul>
+    <div class="formula-box">Me = (30 + 35) / 2 = <strong>32,5 ans</strong></div>
+
+    <p><strong>3. Le Mode (Mo)</strong></p>
+    <p>L'effectif maximum est 3. Il apparait pour trois âges différents.</p>
+    <div class="formula-box">La série est trimodale : <strong>25, 30 et 50</strong></div>
+
+    <h3>C. Valeurs de Dispersion</h3>
+
+    <p><strong>1. L'Étendue</strong></p>
+    <div class="formula-box">Max - Min = 75 - 12 = <strong>63</strong></div>
+
+    <p><strong>2. La Variance (V)</strong></p>
+    <div class="formula-box">
+        V = [ Somme(n<sub>i</sub>.x<sub>i</sub>²) / N ] - Moyenne²<br>
+        V = (30200 / 20) - 36²<br>
+        V = 1510 - 1296 = <strong>214</strong>
+    </div>
+
+    <p><strong>3. L'Écart-type (σ)</strong></p>
+    <div class="formula-box">σ = √V = √214 ≈ <strong>14,63</strong></div>
+
+    <h3>D. Graphique : Diagramme en bâtons (Âges)</h3>
+    <div class="chart-area">
+        [Insérer ici l'image du diagramme en bâtons des âges]<br>
+        <small>Axe X : Âges (12 à 75) | Axe Y : Effectifs (0 à 3)</small>
+    </div>
+
+    <hr>
+
+    <h2>2. Étude du caractère "Loisir"</h2>
+    <p>Le caractère est <strong>qualitatif</strong>.</p>
+
+    <h3>A. Tableau Statistique</h3>
+    <table style="display: table;">
+        <thead>
+            <tr>
+                <th>Loisir</th>
+                <th>Code</th>
+                <th>Effectif (n<sub>i</sub>)</th>
+                <th>Fréquence (f<sub>i</sub>)</th>
+                <th>Angle (360° x f<sub>i</sub>)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Sport</td><td>S</td><td>4</td><td>0,20 (20%)</td><td>72°</td></tr>
+            <tr><td>Cinéma</td><td>C</td><td>6</td><td>0,30 (30%)</td><td>108°</td></tr>
+            <tr><td>Théâtre</td><td>T</td><td>5</td><td>0,25 (25%)</td><td>90°</td></tr>
+            <tr><td>Lecture</td><td>L</td><td>5</td><td>0,25 (25%)</td><td>90°</td></tr>
+            <tr style="background-color: #e8f8f5; font-weight: bold;">
+                <td>Total</td>
+                <td>-</td>
+                <td>20</td>
+                <td>1,00</td>
+                <td>360°</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Le Mode</h3>
+    <div class="formula-box">
+        La modalité la plus fréquente est le Cinéma (effectif 6).<br>
+        <strong>Mode = Cinéma</strong>
+    </div>
+
+    <h3>C. Graphiques : Loisirs</h3>
+    <div class="chart-area">
+        [Insérer ici l'image du diagramme en bâtons des loisirs]<br>
+        <small>Barre la plus haute : Cinéma</small>
+    </div>
+    <div class="chart-area">
+        [Insérer ici l'image du diagramme circulaire]<br>
+        <small>Secteur le plus grand : Cinéma (108°)</small>
+    </div>
+
+</div>
+
+</body>
+</html>
